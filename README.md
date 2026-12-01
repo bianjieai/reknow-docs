@@ -31,10 +31,15 @@
 ```
 reknow-docs/
 ├── README.md                    # 本文件：总览与文档导航
-├── docs.json                    # Mintlify 导航配置
-├── images/                      # 产品界面截图（文档内以 /images/xxx.png 引用）
+├── package.json                 # VitePress 工程配置（npm run docs:dev / docs:build）
+├── .github/workflows/docs.yml   # 推送 GitHub 自动构建发布
 │
-├── zh/                          # 中文文档
+├── docs/                        # VitePress 站点根
+│   ├── .vitepress/              # 站点配置（config.ts）与主题（品牌样式）
+│   ├── index.md                 # 首页（跳转产品概览）
+│   ├── public/images/           # 产品界面截图（文档内以 /images/xxx.png 引用）
+│   │
+│   └── zh/                      # 中文文档
 │   ├── Overview.md              # 产品概览
 │   ├── glossary.md              # 术语表
 │   │
@@ -45,6 +50,17 @@ reknow-docs/
 │   ├── reference/               # 【参考】模型配置、全局设置等查阅型资料
 │   └── faq.md                   # 【常见问题】
 ```
+
+## 本地开发与发布
+
+```bash
+npm install
+npm run docs:dev      # 本地预览（默认 http://localhost:5173）
+npm run docs:build    # 构建静态站点到 docs/.vitepress/dist
+```
+
+发布流程：推送 GitHub `bianjieai/reknow-docs` 自动触发构建部署——
+`develop` 分支发布到预览环境（`http://101.132.250.41:8091`），`master`/`main` 分支发布到生产（`http://101.132.250.41`；域名 `docs.dev.reknow.bianjie.ai` 由运维切换后生效）。
 
 ---
 
